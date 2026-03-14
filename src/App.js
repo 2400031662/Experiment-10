@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
+
+  const [student, setStudent] = useState({
+    name: "Tejaswi",
+    age: 20,
+    course: "B.Tech"
+  });
+
+  const updateData = () => {
+    setStudent({
+      name: "Tejaswi Reddy",
+      age: 21,
+      course: "Computer Science"
+    });
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{textAlign:"center", marginTop:"50px"}}>
+      <h1>React useState Object Example</h1>
+
+      <h2>Name: {student.name}</h2>
+      <h2>Age: {student.age}</h2>
+      <h2>Course: {student.course}</h2>
+
+      <button onClick={updateData}>Update Student</button>
     </div>
   );
 }
